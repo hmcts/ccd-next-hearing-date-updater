@@ -10,8 +10,6 @@ import org.elasticsearch.xcontent.XContentType;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 import tools.jackson.databind.ObjectMapper;
-import tools.jackson.databind.cfg.DateTimeFeature;
-import tools.jackson.databind.json.JsonMapper;
 import uk.gov.hmcts.reform.next.hearing.date.updater.utils.CaseData;
 import uk.gov.hmcts.reform.next.hearing.date.updater.utils.ElasticSearchIntegrationTestUtils;
 
@@ -31,9 +29,8 @@ public class ElasticSearchIndexCreator {
     @Autowired
     private ElasticSearchIntegrationTestUtils elasticSearchIntegrationTestUtils;
 
-    private ObjectMapper objectMapper = JsonMapper.builder()
-        .configure(DateTimeFeature.WRITE_DATES_AS_TIMESTAMPS, false)
-        .build();
+    @Autowired
+    private ObjectMapper objectMapper;
 
     public void insertDataIntoElasticsearch(final String indexName,
                                             final List<CaseData> caseDataEntities) throws IOException {
