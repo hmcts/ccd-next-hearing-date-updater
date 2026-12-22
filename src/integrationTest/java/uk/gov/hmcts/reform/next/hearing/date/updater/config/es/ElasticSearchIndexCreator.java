@@ -1,6 +1,5 @@
 package uk.gov.hmcts.reform.next.hearing.date.updater.config.es;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
 import com.pivovarit.function.ThrowingConsumer;
 import org.elasticsearch.action.admin.indices.refresh.RefreshRequest;
 import org.elasticsearch.action.bulk.BulkRequest;
@@ -10,6 +9,7 @@ import org.elasticsearch.client.RestHighLevelClient;
 import org.elasticsearch.xcontent.XContentType;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
+import tools.jackson.databind.ObjectMapper;
 import uk.gov.hmcts.reform.next.hearing.date.updater.utils.CaseData;
 import uk.gov.hmcts.reform.next.hearing.date.updater.utils.ElasticSearchIntegrationTestUtils;
 

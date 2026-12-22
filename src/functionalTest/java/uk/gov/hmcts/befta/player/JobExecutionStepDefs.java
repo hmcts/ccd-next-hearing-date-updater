@@ -6,7 +6,7 @@ import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import io.vavr.Tuple2;
-import org.junit.Assert;
+import org.junit.jupiter.api.Assertions;
 import uk.gov.hmcts.befta.data.ResponseData;
 import uk.gov.hmcts.befta.exception.FunctionalTestException;
 import uk.gov.hmcts.befta.util.BeftaUtils;
@@ -118,14 +118,16 @@ public class JobExecutionStepDefs {
     public void verifyThatASuccessExitValueResponseWasReceived() {
         int responseCode = scenarioContext.getTheResponse().getResponseCode();
         scenario.log("Exit value: " + responseCode);
-        Assert.assertEquals("Exit value '" + responseCode + "' is not a success code.", EXIT_SUCCESS, responseCode);
+        Assertions.assertEquals(EXIT_SUCCESS, responseCode,
+            "Exit value '" + responseCode + "' is not a success code.");
     }
 
     @Then("a non-success exit value is received")
     public void verifyThatANonSuccessExitValueResponseWasReceived() {
         int responseCode = scenarioContext.getTheResponse().getResponseCode();
         scenario.log("Exit value: " + responseCode);
-        Assert.assertNotEquals("Exit value '" + responseCode + "' is a success code.", EXIT_SUCCESS, responseCode);
+        Assertions.assertNotEquals(EXIT_SUCCESS, responseCode,
+            "Exit value '" + responseCode + "' is a success code.");
     }
 
     @Then("the following response is logged as output: {string}")
@@ -133,7 +135,8 @@ public class JobExecutionStepDefs {
         String jobOutput = getJobOutput();
         boolean found = findInJobOutput(jobOutput, lookup);
 
-        Assert.assertTrue("Message '" + lookup + "' not found in job output: \n" + jobOutput, found);
+        Assertions.assertTrue(found,
+            "Message '" + lookup + "' not found in job output: \n" + jobOutput);
     }
 
     @Then("no WARN or ERROR logged in output")
@@ -146,7 +149,8 @@ public class JobExecutionStepDefs {
             scenario.log("No message of type WARN or ERROR found in job output.");
         }
 
-        Assert.assertFalse("Unexpected WARN or ERROR message found in job output: \n" + jobOutput, found);
+        Assertions.assertFalse(found,
+            "Unexpected WARN or ERROR message found in job output: \n" + jobOutput);
     }
 
     private boolean findInJobOutput(String jobOutput, String lookup) {
@@ -210,8 +214,8 @@ public class JobExecutionStepDefs {
         // log java version information
         ResponseData versionResponse = executeCommand(JAVA_EXECUTABLE, "-version");
         BeftaUtils.defaultLog("java -version\n" + versionResponse.getResponseMessage());
-        Assert.assertEquals("Java version check failed with exit value '" + versionResponse.getResponseCode() + "'.",
-                            EXIT_SUCCESS, versionResponse.getResponseCode());
+        Assertions.assertEquals(EXIT_SUCCESS, versionResponse.getResponseCode(),
+            "Java version check failed with exit value '" + versionResponse.getResponseCode() + "'.");
 
         BeftaUtils.defaultLog(scenario,"Executing job with params: \n\t" + String.join("\n\t", params));
 
