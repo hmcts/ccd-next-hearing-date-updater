@@ -381,7 +381,7 @@ dependencies {
 
 
   // Functional test dependencies
-  functionalTestImplementation "com.github.hmcts:befta-fw:9.2.12_CME-1126-SNAPSHOT4"
+  functionalTestImplementation "com.github.hmcts:befta-fw:9.2.12_CME-1126-SNAPSHOT7"
   functionalTestImplementation "com.github.hmcts:ccd-test-definitions:7.26.16"
   functionalTestImplementation("io.cucumber:cucumber-java:${cucumberVersion}")
   functionalTestImplementation("io.cucumber:cucumber-junit-platform-engine:${cucumberVersion}")
